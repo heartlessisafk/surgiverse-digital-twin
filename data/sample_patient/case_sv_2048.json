@@ -1,0 +1,21 @@
+{
+  "patient_id": "SV-2048",
+  "case_type": "renal_mass_planning",
+  "modality": "CT Abdomen",
+  "slice_count": 450,
+  "voxel_grid": [450, 512, 512],
+  "spacing_mm": [0.8, 0.8, 1.0],
+  "structures": [
+    { "id": "kidney_right", "label": "Right kidney", "asset": "Kidney.glb", "visible": true },
+    { "id": "tumor_01", "label": "Lower-pole tumor", "asset": "Tumor.glb", "visible": true },
+    { "id": "renal_artery", "label": "Renal artery", "asset": "Renal_Artery.graph", "visible": true },
+    { "id": "renal_vein", "label": "Renal vein", "asset": "Renal_Vein.graph", "visible": true }
+  ],
+  "metrics": {
+    "tumor_volume_ml": 18.4,
+    "artery_clearance_mm": 7.2,
+    "route_confidence": 0.91,
+    "risk_score": "moderate"
+  },
+  "recommended_route": "Posterolateral lower-pole approach"
+}

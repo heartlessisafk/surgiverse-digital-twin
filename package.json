@@ -1,0 +1,11 @@
+{
+  "name": "surgiverse-2-demo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SurgiVerse 2.0 showable digital-twin surgical planning demo.",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --directory app",
+    "check": "node --check app/main.js",
+    "pipeline:demo": "env PYTHONPATH=pipeline python3 -m surgiverse_pipeline.demo"
+  }
+}

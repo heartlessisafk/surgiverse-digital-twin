@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SurgiVerse 2.0 | Surgical Digital Twin Platform</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">SV</div>
+          <div>
+            <strong>SurgiVerse 2.0</strong>
+            <span>Digital Twin OR</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-view="overview">Overview</button>
+          <button class="nav-item" data-view="pipeline">Pipeline</button>
+          <button class="nav-item" data-view="planning">Planning</button>
+          <button class="nav-item" data-view="report">Report</button>
+        </nav>
+
+        <section class="patient-card">
+          <span class="eyebrow">Active case</span>
+          <h2 id="patientName">Renal Mass Planning</h2>
+          <dl>
+            <div><dt>Patient</dt><dd>SV-2048</dd></div>
+            <div><dt>Study</dt><dd>CT Abdomen</dd></div>
+            <div><dt>Slices</dt><dd>450</dd></div>
+            <div><dt>Voxel grid</dt><dd>450 x 512 x 512</dd></div>
+          </dl>
+        </section>
+
+        <section class="layer-controls">
+          <span class="eyebrow">Anatomy layers</span>
+          <label><input type="checkbox" data-layer="kidney" checked /> Kidney</label>
+          <label><input type="checkbox" data-layer="tumor" checked /> Tumor</label>
+          <label><input type="checkbox" data-layer="artery" checked /> Artery</label>
+          <label><input type="checkbox" data-layer="vein" checked /> Vein</label>
+          <label><input type="checkbox" data-layer="route" checked /> Safe route</label>
+        </section>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Non-clinical research demo</span>
+            <h1>Upload CT. Generate patient twin. Plan the safest route.</h1>
+            <div class="hero-stats" aria-label="Case processing status">
+              <span><strong>450</strong> DICOM slices</span>
+              <span><strong>100+</strong> target structures</span>
+              <span><strong>GLB</strong> XR-ready export</span>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button id="runPipeline" class="primary-button">Run automation</button>
+            <button id="resetView" class="icon-button" title="Reset view">Reset</button>
+          </div>
+        </header>
+
+        <section class="workspace">
+          <div class="viewer-panel">
+            <div class="viewer-titlebar">
+              <div>
+                <span class="eyebrow">Patient twin viewer</span>
+                <strong>SV-2048 renal anatomy</strong>
+              </div>
+              <span class="live-pill">Live planning model</span>
+            </div>
+            <div class="viewer-toolbar">
+              <div class="segmented" role="tablist">
+                <button class="mode active" data-mode="solid">Solid</button>
+                <button class="mode" data-mode="xray">X-ray</button>
+                <button class="mode" data-mode="risk">Risk</button>
+              </div>
+              <div class="mesh-actions">
+                <button id="loadRealKidney" class="tool-button">Load real kidney</button>
+                <label class="upload-button">
+                  Upload OBJ
+                  <input id="meshUpload" type="file" accept=".obj" />
+                </label>
+              </div>
+              <label class="slice-control">
+                <span>Axial slice</span>
+                <input id="sliceSlider" type="range" min="0" max="100" value="58" />
+              </label>
+            </div>
+            <canvas id="twinCanvas" width="980" height="760" aria-label="Interactive patient twin viewer"></canvas>
+            <div class="viewer-footer">
+              <span id="viewerState">Drag to rotate. Scroll or slider to inspect depth.</span>
+              <span>Ready for GLB handoff</span>
+            </div>
+          </div>
+
+          <section class="inspector">
+            <div class="metric-grid">
+              <article class="metric">
+                <span>Tumor volume</span>
+                <strong>18.4 ml</strong>
+                <em>AI segmentation</em>
+              </article>
+              <article class="metric">
+                <span>Artery clearance</span>
+                <strong>7.2 mm</strong>
+                <em>Moderate risk</em>
+              </article>
+              <article class="metric">
+                <span>Route confidence</span>
+                <strong>91%</strong>
+                <em>Graph search</em>
+              </article>
+              <article class="metric">
+                <span>XR readiness</span>
+                <strong>GLB</strong>
+                <em>Web + Unity</em>
+              </article>
+            </div>
+
+            <div class="view-stack">
+              <section class="view active" id="overview">
+                <h2>Digital Twin Assembly</h2>
+                <p>The demo case combines organ meshes, vessel paths, tumor geometry, measurements, and surgical route suggestions into one inspectable planning workspace.</p>
+                <div class="twin-tree">
+                  <div>Patient SV-2048</div>
+                  <span>Kidney.glb</span>
+                  <span>Tumor.glb</span>
+                  <span>Renal_Artery.graph</span>
+                  <span>Planning_Report.json</span>
+                </div>
+              </section>
+
+              <section class="view" id="pipeline">
+                <h2>Automation Pipeline</h2>
+                <ol class="pipeline-list" id="pipelineList">
+                  <li data-step="0"><span>DICOM parser</span><strong>queued</strong></li>
+                  <li data-step="1"><span>Voxel generator</span><strong>queued</strong></li>
+                  <li data-step="2"><span>TotalSegmentator adapter</span><strong>queued</strong></li>
+                  <li data-step="3"><span>Marching Cubes mesh</span><strong>queued</strong></li>
+                  <li data-step="4"><span>Digital twin export</span><strong>queued</strong></li>
+                  <li data-step="5"><span>Risk report</span><strong>queued</strong></li>
+                </ol>
+              </section>
+
+              <section class="view" id="planning">
+                <h2>Surgical Planning Engine</h2>
+                <div class="route-card">
+                  <span>Suggested route</span>
+                  <strong>Posterolateral lower-pole approach</strong>
+                  <p>Avoids the simulated artery graph by 7.2 mm and keeps the access corridor outside the high-risk vessel envelope.</p>
+                </div>
+                <div class="risk-bars">
+                  <label>Vessel proximity <span>64%</span><meter min="0" max="100" value="64"></meter></label>
+                  <label>Tumor accessibility <span>86%</span><meter min="0" max="100" value="86"></meter></label>
+                  <label>Resection complexity <span>48%</span><meter min="0" max="100" value="48"></meter></label>
+                </div>
+              </section>
+
+              <section class="view" id="report">
+                <h2>Auto Report</h2>
+                <div class="report-block">
+                  <p><strong>Finding:</strong> Exophytic renal mass localized to the lower pole with moderate proximity to the renal artery branch.</p>
+                  <p><strong>Plan:</strong> Use the generated safe route as a rehearsal reference. Validate all measurements against the source scan before clinical interpretation.</p>
+                  <p><strong>Status:</strong> Research-only output. Not a diagnostic device.</p>
+                </div>
+              </section>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
